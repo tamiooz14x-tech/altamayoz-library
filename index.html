@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة التميز — الكفاءة / الدقة / الجودة</title>
+<meta name="description" content="تطبيق ويب لمكتبة التميز: واجهة للعملاء وواجهة للعاملين ولوحة تحكم — أبحاث وملفات وروابط ومواقع مساعدة وتعليمات تقنية.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <img src="assets/logo.jpg" alt="شعار مكتبة التميز">
+      <div>
+        <h1>مكتبة التميز</h1>
+        <small>الكفاءة / الدقة / الجودة — إدارة أحمد عاطف</small>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="واجهات التطبيق">
+      <button class="tab-btn active" data-view="customers">واجهة العملاء</button>
+      <button class="tab-btn" data-view="workers">واجهة العمال</button>
+      <button class="tab-btn" data-view="control">لوحة التحكم</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============ 1) واجهة العملاء ============ -->
+  <section class="view active" id="view-customers">
+    <div class="hero">
+      <img src="assets/logo.jpg" alt="شعار مكتبة التميز">
+      <h2 id="lib-name">مكتبة التميز</h2>
+      <p class="slogan" id="lib-slogan">الكفاءة / الدقة / الجودة</p>
+      <p id="lib-manager">إدارة أحمد عاطف</p>
+      <p>رقم المكتبة: <strong id="lib-phone">01010285993</strong></p>
+      <div class="actions">
+        <a class="btn btn-yellow" id="call-btn" href="tel:+201010285993">اتصال: 01010285993</a>
+        <a class="btn btn-white" id="wa-btn" href="https://wa.me/201010285993" target="_blank" rel="noopener">واتساب المكتبة</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>تعرف على العاملين بالمكتبة</h2>
+      <p class="lead">كروت العاملين بالاسم والصورة، وعلى رأسهم الأستاذ أحمد عاطف.</p>
+      <div class="grid" id="workers-grid"></div>
+      <div class="note">لإضافة عامل جديد أو تغيير صورة واسم، عدّل ملف <code>assets/js/data.js</code> أو استخدم لوحة التحكم.</div>
+    </div>
+  </section>
+
+  <!-- ============ 2) واجهة العمال ============ -->
+  <section class="view" id="view-workers">
+
+    <div class="section">
+      <h2>الأبحاث</h2>
+      <p class="lead">اختر المجال، ثم أضف ملفاتك بحرية. كل الملفات تُحفظ في متصفحك (localStorage) لأن الموقع ثابت على GitHub Pages بدون خادم.</p>
+      <div class="chips" id="field-chips"></div>
+      <div class="card">
+        <h3 style="margin-top:0">ملفات مجال: <span id="active-field-name"></span></h3>
+        <ul class="list" id="research-files"></ul>
+        <form class="add-form" id="research-file-form">
+          <input type="text" id="rf-name" placeholder="اسم الملف / البحث" required>
+          <input type="url" id="rf-link" placeholder="رابط الملف (اختياري)">
+          <input type="text" id="rf-notes" placeholder="ملاحظات (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة ملف</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>الملفات</h2>
+      <p class="lead">ملفات يحمّلها العمال باستمرار للتعديل عليها.</p>
+      <div class="card">
+        <h3 style="margin-top:0">ملفات عامة</h3>
+        <ul class="list" id="general-files"></ul>
+        <form class="add-form" id="general-file-form">
+          <input type="text" id="gf-name" placeholder="اسم الملف" required>
+          <input type="url" id="gf-link" placeholder="رابط الملف (اختياري)">
+          <input type="text" id="gf-notes" placeholder="ملاحظات (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة ملف</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">ملفات CV (السيرة الذاتية)</h3>
+        <ul class="list" id="cv-files"></ul>
+        <form class="add-form" id="cv-file-form">
+          <input type="text" id="cv-name" placeholder="اسم ملف CV" required>
+          <input type="url" id="cv-link" placeholder="رابط الملف (اختياري)">
+          <input type="text" id="cv-notes" placeholder="ملاحظات (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة CV</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>روابط مستخدمة باستمرار</h2>
+      <p class="lead">روابط تفتحها كل يوم في شغل المكتبة — أضفها هنا وستظهر للجميع في هذا المتصفح.</p>
+      <ul class="list" id="frequent-links"></ul>
+      <form class="add-form" id="link-form">
+        <input type="text" id="link-title" placeholder="عنوان الرابط" required>
+        <input type="url" id="link-url" placeholder="https://..." required>
+        <button class="btn btn-blue" type="submit">إضافة رابط</button>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>مواقع مساعدة</h2>
+      <p class="lead">مواقع تساعد في بعض الأعمال — تفتح في تبويب جديد.</p>
+      <ul class="list" id="helpful-tools"></ul>
+      <div class="note">ملحوظة: موقع Remove Background انتقل إلى Canva، لذلك الرابط هنا هو أداة إزالة الخلفية الرسمية في Canva، ويمكن تغييره من ملف <code>data.js</code>.</div>
+    </div>
+
+    <div class="section">
+      <h2>تعليمات تقنية وحل المشاكل</h2>
+      <p class="lead">تعليمات لحل المشاكل التقنية في المكتبة على الأجهزة، وتعليم أساسيات مثل تعريف الطابعة.</p>
+      <div id="guides-list"></div>
+      <div class="note slate">لإضافة مشكلة أو دليل جديد، أضف عنصراً جديداً في مصفوفة <code>guides</code> في ملف <code>assets/js/data.js</code>، أو أضف خطوات للدليل الحالي من النموذج أعلاه.</div>
+    </div>
+
+  </section>
+
+  <!-- ============ 3) لوحة التحكم ============ -->
+  <section class="view" id="view-control">
+    <div class="section">
+      <h2>لوحة التحكم</h2>
+      <p class="lead">تعديل كل شيء في التطبيق من هنا.</p>
+      <div class="note"><strong>مهم:</strong> على GitHub Pages التعديلات هنا تُحفظ في متصفح الزائر فقط (localStorage)، ولا تظهر لباقي الأجهزة. لجعل التعديل دائماً للجميع، اضغط «تصدير البيانات» وحمّل ملف JSON، ثم الصق محتواه في ملف <code>assets/js/data.js</code> وارفع الملف على GitHub مرة أخرى.</div>
+
+      <div class="card">
+        <h3 style="margin-top:0">بيانات المكتبة</h3>
+        <form id="cp-library-form">
+          <label>اسم المكتبة <input type="text" id="cp-name"></label>
+          <label>رقم المكتبة <input type="text" id="cp-phone" dir="ltr"></label>
+          <label>صاحب المكتبة <input type="text" id="cp-owner"></label>
+          <br><button class="btn btn-blue" type="submit">حفظ بيانات المكتبة</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">العاملون</h3>
+        <ul class="list" id="cp-workers"></ul>
+        <form class="add-form" id="cp-worker-form">
+          <input type="text" id="cpw-name" placeholder="اسم العامل" required>
+          <input type="text" id="cpw-role" placeholder="الوظيفة">
+          <input type="text" id="cpw-photo" placeholder="رابط الصورة (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة عامل</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">مجالات الأبحاث</h3>
+        <ul class="list" id="cp-fields"></ul>
+        <form class="add-form" id="cp-field-form">
+          <input type="text" id="cpf-name" placeholder="اسم مجال جديد" required>
+          <button class="btn btn-blue" type="submit">إضافة مجال</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">تصدير واستعادة</h3>
+        <p>حمّل نسخة من كل البيانات الحالية (عمال، ملفات، روابط، أدلة) كملف JSON، ثم الصقها في <code>data.js</code> لتثبيتها على GitHub Pages.</p>
+        <button class="btn btn-yellow" id="export-btn" type="button">تصدير البيانات (JSON)</button>
+        <button class="btn btn-outline" id="reset-btn" type="button">استعادة البيانات الأصلية من data.js</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>مكتبة التميز — الكفاءة / الدقة / الجودة</p>
+  <p>رقم المكتبة: <span id="footer-phone">01010285993</span></p>
+  <p id="footer-credit">برمجة وتصميم المهندس جلال مسعد — 01026829385</p>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
