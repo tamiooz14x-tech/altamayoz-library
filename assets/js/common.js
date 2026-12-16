@@ -1,5 +1,7 @@
 // مكتبة التميز — دوال مشتركة بين الصفحات الثلاث
-import { db, ref, onValue, set, get } from "./firebase.js";
+import { db, ref, onValue, set, get, auth, ensureAnonymousAuth } from "./firebase.js";
+
+export { auth, db, ensureAnonymousAuth };
 
 export const LIB_REF = ref(db, "library");
 export const SETTINGS_REF = ref(db, "settings");

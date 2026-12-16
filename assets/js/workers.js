@@ -2,7 +2,10 @@
 // كلمة السر نفسها ليست في الكود إطلاقاً — تُقرأ من Firebase
 // في المسار /settings/workersPasscode، ويحددها المدير من لوحة التحكم.
 // لا يوجد أي رمز افتراضي في الكود.
-import { db, ref, get, onValue } from "./firebase.js";
+// القواعد الجديدة تشترط تسجيل دخول لقراءة /settings والكتابة في
+// /library، لذلك نوقع الدخول مجهولاً أولاً (signInAnonymously)
+// قبل أي قراءة أو كتابة.
+import { db, ref, get, onValue, ensureAnonymousAuth } from "./firebase.js";
 import { listenLibrary, saveLibrary, esc, uid, $, $$ } from "./common.js";
 
 let data = null;
@@ -25,6 +28,15 @@ function unlock() {
 }
 
 async function checkPasscode() {
+  // أولاً: تسجيل دخول مجهول — بدونه ترفض القواعد الجديدة
+  // قراءة /settings/workersPasscode وأي كتابة في /library.
+  try {
+    await ensureAnonymousAuth();
+  } catch (e) {
+    console.error(e);
+    showGate("تعذر تسجيل الدخول إلى Firebase — تحقق من الإنترنت ثم أعد المحاولة.");
+    return;
+  }
   // إذا سبق فتح البوابة في هذه الجلسة، لا تطلبها مجدداً.
   if (sessionStorage.getItem("tamayoz_workers_unlocked") === "1") {
     unlock();
@@ -34,7 +46,7 @@ async function checkPasscode() {
     const snap = await get(ref(db, "settings/workersPasscode"));
     const saved = snap.exists() ? String(snap.val() || "").trim() : "";
     if (!saved) {
-      showGate("اطلب كلمة سر العمال من الإدارة");
+      showGate("لم تُضبط كلمة سر العمال بعد — اطلبها من الإدارة");
       $("#gate-form").style.display = "none";
       $("#gate-notset").style.display = "block";
       return;
@@ -45,7 +57,11 @@ async function checkPasscode() {
     $("#gate-notset").style.display = "none";
   } catch (e) {
     console.error(e);
-    showGate("تعذر الوصول إلى Firebase — تحقق من الإنترنت ثم أعد المحاولة.");
+    if (e && e.code === "PERMISSION_DENIED") {
+      showGate("لا صلاحية لقراءة كلمة السر — تأكد من تسجيل الدخول ثم أعد المحاولة.");
+    } else {
+      showGate("تعذر الوصول إلى Firebase — تحقق من الإنترنت ثم أعد المحاولة.");
+    }
   }
 }
 

@@ -7,7 +7,7 @@ import {
   getDatabase, ref, onValue, set, update, push, remove, get, child
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import {
-  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+  getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
@@ -23,7 +23,20 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 export const db = getDatabase(app);
 export const auth = getAuth(app);
+
+// تسجيل دخول مجهول — يستخدم فقط في واجهة العمال.
+// يوقع الدخول مجهولاً فقط إن لم يكن هناك مستخدم مسجَّل دخول أصلاً،
+// حتى تسمح قواعد قاعدة البيانات (كتابة للمستخدمين المسجلين فقط)
+// بقراءة /settings وكتابة /library من واجهة العمال.
+// لا يُستخدم في واجهة العملاء (قراءة عامة) ولا في لوحة التحكم
+// (دخول المدير بالإيميل والباسورد).
+export async function ensureAnonymousAuth() {
+  if (auth.currentUser) return auth.currentUser;
+  const cred = await signInAnonymously(auth);
+  return cred.user;
+}
+
 export {
   ref, onValue, set, update, push, remove, get, child,
-  signInWithEmailAndPassword, signOut, onAuthStateChanged
+  signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged
 };
