@@ -140,3 +140,12 @@ footer p{margin:4px 0;font-size:14px}
   nav.tabs{width:100%}
   .tab-btn{flex:1;text-align:center}
 }
+
+/* مؤشر الاتصال اللحظي + صناديق الدخول */
+.live-dot{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.live-dot.ok{color:#137a3a;border-color:#bfe6c8;background:#f0fbf2}
+.live-dot.bad{color:#a11;border-color:#f0c0c0;background:#fdf0f0}
+.gate-box{max-width:560px;margin:0 auto}
+.gate-msg{color:#a11;font-weight:700;min-height:1.2em}
+nav.tabs a.tab-btn{text-decoration:none}
+

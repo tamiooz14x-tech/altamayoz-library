@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — مكتبة التميز</title>
+<meta name="description" content="لوحة تحكم مكتبة التميز — دخول المدير فقط عبر Firebase Authentication.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <img src="assets/logo.jpg" alt="شعار مكتبة التميز">
+      <div>
+        <h1>مكتبة التميز</h1>
+        <small>لوحة التحكم — إدارة أحمد عاطف</small>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="واجهات التطبيق">
+      <a class="tab-btn" href="./">واجهة العملاء</a>
+      <a class="tab-btn" href="workers.html">واجهة العمال</a>
+      <a class="tab-btn active" href="admin.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <p style="margin-top:16px"><span class="live-dot" id="live-status">● جارٍ الاتصال…</span></p>
+
+  <!-- تسجيل دخول المدير عبر Firebase Auth — لا بيانات دخول في الكود -->
+  <section id="login-box" class="section">
+    <div class="card gate-box">
+      <h2 style="margin-top:0">لوحة التحكم — دخول المدير فقط</h2>
+      <p class="lead">سجّل الدخول بإيميل المدير وكلمة السر. لا يوجد أي يوزرنيم أو باسورد مكتوب في كود الموقع.</p>
+      <p id="login-msg" class="gate-msg"></p>
+      <form id="login-form">
+        <label>الإيميل <input type="email" id="login-email" placeholder="example@gmail.com" required dir="ltr"></label>
+        <label>كلمة السر <input type="password" id="login-password" placeholder="كلمة السر" required></label>
+        <br><button class="btn btn-blue" type="submit">تسجيل الدخول</button>
+      </form>
+      <div class="note" style="margin-top:16px">
+        <strong>إنشاء حساب المدير لأول مرة:</strong>
+        من Firebase Console ← Authentication ← Add user، وأدخل إيميل المدير وكلمة سر قوية.
+        وإن ظهرت رسالة «لم يتم إنشاء حساب المدير بعد» فهذا يعني أنه لا يوجد حساب بعد — أنشئه من Firebase Console كما سبق.
+      </div>
+    </div>
+  </section>
+
+  <div id="admin-panel" style="display:none">
+    <div class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="admin-email-label"></span>
+        <button class="btn btn-outline" id="logout-btn" type="button">تسجيل خروج</button>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">نشر البيانات الأولية إلى Firebase</h3>
+        <p>إن كانت قاعدة البيانات فارغة، اضغط الزر لنشر بيانات البداية (العمال والأبحاث والأدوات والدليل) من ملف <code>data.js</code>.</p>
+        <button class="btn btn-yellow" id="seed-btn" type="button">نشر البيانات الأولية إلى Firebase</button>
+        <p id="seed-msg"></p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">كلمة سر العمال</h3>
+        <p>حدد هنا كلمة السر التي يدخل بها العمال واجهتهم. هي مخزنة في Firebase فقط (<code>/settings/workersPasscode</code>) وليست في الكود. أخبر بها العمال فقط.</p>
+        <form id="passcode-form" class="add-form" style="margin-top:0">
+          <input type="text" id="workers-passcode" placeholder="كلمة سر العمال" autocomplete="off">
+          <button class="btn btn-blue" type="submit">حفظ كلمة سر العمال</button>
+        </form>
+        <p id="passcode-state"></p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">بيانات المكتبة</h3>
+        <form id="cp-library-form">
+          <label>اسم المكتبة <input type="text" id="cp-name"></label>
+          <label>رقم المكتبة <input type="text" id="cp-phone" dir="ltr"></label>
+          <label>صاحب المكتبة <input type="text" id="cp-owner"></label>
+          <br><button class="btn btn-blue" type="submit">حفظ بيانات المكتبة</button>
+        </form>
+        <p class="lead" style="margin-top:10px">أي حفظ هنا يظهر لحظياً في واجهة العملاء وواجهة العمال بدون تحديث الصفحة.</p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">العاملون</h3>
+        <ul class="list" id="cp-workers"></ul>
+        <form class="add-form" id="cp-worker-form">
+          <input type="text" id="cpw-name" placeholder="اسم العامل" required>
+          <input type="text" id="cpw-role" placeholder="الوظيفة">
+          <input type="text" id="cpw-photo" placeholder="رابط الصورة (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة عامل</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">مجالات الأبحاث</h3>
+        <ul class="list" id="cp-fields"></ul>
+        <form class="add-form" id="cp-field-form">
+          <input type="text" id="cpf-name" placeholder="اسم مجال جديد" required>
+          <button class="btn btn-blue" type="submit">إضافة مجال</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">روابط مستخدمة باستمرار</h3>
+        <ul class="list" id="cp-links"></ul>
+        <form class="add-form" id="cp-link-form">
+          <input type="text" id="cpl-title" placeholder="عنوان الرابط" required>
+          <input type="url" id="cpl-url" placeholder="https://..." required>
+          <button class="btn btn-blue" type="submit">إضافة رابط</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">مواقع مساعدة</h3>
+        <ul class="list" id="cp-tools"></ul>
+        <form class="add-form" id="cp-tool-form">
+          <input type="text" id="cpt-name" placeholder="اسم الموقع" required>
+          <input type="url" id="cpt-url" placeholder="https://..." required>
+          <input type="text" id="cpt-desc" placeholder="وصف قصير">
+          <button class="btn btn-blue" type="submit">إضافة موقع</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">تعليمات تقنية وأدلة</h3>
+        <ul class="list" id="cp-guides"></ul>
+        <form class="add-form" id="cp-guide-form">
+          <input type="text" id="cpg-title" placeholder="عنوان الدليل الجديد" required>
+          <input type="text" id="cpg-intro" placeholder="مقدمة قصيرة">
+          <input type="text" id="cpg-step" placeholder="خطوة أولى (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة دليل</button>
+        </form>
+        <p class="lead" id="cp-research-count"></p>
+        <p>لإضافة خطوات لدليل موجود (مثل تعريف الطابعة)، افتح واجهة العمال وأضف الخطوات من هناك، أو عدّل ملفات الأبحاث من واجهة العمال.</p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">تصدير نسخة احتياطية</h3>
+        <p>حمّل نسخة من كل البيانات الحالية (عمال، ملفات، روابط، أدلة) كملف JSON.</p>
+        <button class="btn btn-yellow" id="export-btn" type="button">تصدير البيانات (JSON)</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>مكتبة التميز — الكفاءة / الدقة / الجودة</p>
+  <p>رقم المكتبة: <span id="footer-phone">01010285993</span></p>
+  <p id="footer-credit">برمجة وتصميم المهندس جلال مسعد — 01026829385</p>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script type="module" src="assets/js/firebase.js"></script>
+<script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

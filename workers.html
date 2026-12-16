@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>واجهة العمال — مكتبة التميز</title>
+<meta name="description" content="واجهة عمال مكتبة التميز: أبحاث وملفات وروابط ومواقع مساعدة وتعليمات تقنية.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <img src="assets/logo.jpg" alt="شعار مكتبة التميز">
+      <div>
+        <h1 id="lib-name-small">مكتبة التميز</h1>
+        <small>واجهة العمال — إدارة أحمد عاطف</small>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="واجهات التطبيق">
+      <a class="tab-btn" href="./">واجهة العملاء</a>
+      <a class="tab-btn active" href="workers.html">واجهة العمال</a>
+      <a class="tab-btn" href="admin.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <p style="margin-top:16px"><span class="live-dot" id="live-status">● جارٍ الاتصال…</span></p>
+
+  <!-- بوابة كلمة سر العمال — لا يظهر المحتوى قبل إدخالها -->
+  <section id="gate" class="section">
+    <div class="card gate-box">
+      <h2 style="margin-top:0">واجهة العمال — دخول العاملين فقط</h2>
+      <p class="lead">هذه الصفحة خاصة بعمال المكتبة، ولا يظهر محتواها إلا بعد إدخال كلمة سر العمال.</p>
+      <p id="gate-msg" class="gate-msg"></p>
+      <form id="gate-form" class="add-form" style="margin-top:0">
+        <input type="password" id="gate-passcode" placeholder="كلمة سر العمال" required autocomplete="current-password">
+        <button class="btn btn-blue" type="submit">دخول</button>
+      </form>
+      <div id="gate-notset" style="display:none">
+        <p>لم تُضبط كلمة سر العمال بعد.</p>
+        <button class="btn btn-outline" id="gate-retry" type="button">إعادة المحاولة</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="workers-content" style="display:none">
+
+    <div class="section">
+      <h2>الأبحاث</h2>
+      <p class="lead">اختر المجال، ثم أضف ملفاتك بحرية. كل إضافة تُحفظ في Firebase وتظهر لحظياً للجميع.</p>
+      <div class="chips" id="field-chips"></div>
+      <div class="card">
+        <h3 style="margin-top:0">ملفات مجال: <span id="active-field-name"></span></h3>
+        <ul class="list" id="research-files"></ul>
+        <form class="add-form" id="research-file-form">
+          <input type="text" id="rf-name" placeholder="اسم الملف / البحث" required>
+          <input type="url" id="rf-link" placeholder="رابط الملف (اختياري)">
+          <input type="text" id="rf-notes" placeholder="ملاحظات (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة ملف</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>الملفات</h2>
+      <p class="lead">ملفات يحمّلها العمال باستمرار للتعديل عليها.</p>
+      <div class="card">
+        <h3 style="margin-top:0">ملفات عامة</h3>
+        <ul class="list" id="general-files"></ul>
+        <form class="add-form" id="general-file-form">
+          <input type="text" id="gf-name" placeholder="اسم الملف" required>
+          <input type="url" id="gf-link" placeholder="رابط الملف (اختياري)">
+          <input type="text" id="gf-notes" placeholder="ملاحظات (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة ملف</button>
+        </form>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">ملفات CV (السيرة الذاتية)</h3>
+        <ul class="list" id="cv-files"></ul>
+        <form class="add-form" id="cv-file-form">
+          <input type="text" id="cv-name" placeholder="اسم ملف CV" required>
+          <input type="url" id="cv-link" placeholder="رابط الملف (اختياري)">
+          <input type="text" id="cv-notes" placeholder="ملاحظات (اختياري)">
+          <button class="btn btn-blue" type="submit">إضافة CV</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>روابط مستخدمة باستمرار</h2>
+      <p class="lead">روابط تفتحها كل يوم في شغل المكتبة — أضفها هنا وتظهر لحظياً للجميع.</p>
+      <ul class="list" id="frequent-links"></ul>
+      <form class="add-form" id="link-form">
+        <input type="text" id="link-title" placeholder="عنوان الرابط" required>
+        <input type="url" id="link-url" placeholder="https://..." required>
+        <button class="btn btn-blue" type="submit">إضافة رابط</button>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>مواقع مساعدة</h2>
+      <p class="lead">مواقع تساعد في بعض الأعمال — تفتح في تبويب جديد.</p>
+      <ul class="list" id="helpful-tools"></ul>
+      <div class="note">ملحوظة: موقع Remove Background انتقل إلى Canva، لذلك الرابط هنا هو أداة إزالة الخلفية الرسمية في Canva، ويمكن تغييره من لوحة التحكم.</div>
+    </div>
+
+    <div class="section">
+      <h2>تعليمات تقنية وحل المشاكل</h2>
+      <p class="lead">تعليمات لحل المشاكل التقنية في المكتبة على الأجهزة، وتعليم أساسيات مثل تعريف الطابعة.</p>
+      <div id="guides-list"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>مكتبة التميز — الكفاءة / الدقة / الجودة</p>
+  <p>رقم المكتبة: <span id="footer-phone">01010285993</span></p>
+  <p id="footer-credit">برمجة وتصميم المهندس جلال مسعد — 01026829385</p>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script type="module" src="assets/js/firebase.js"></script>
+<script type="module" src="assets/js/workers.js"></script>
+</body>
+</html>
